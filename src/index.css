@@ -99,6 +99,7 @@ body {
   }
 
 }
+
 .sous-titre {
   color: var(--couleur-texte-attenue);
 }
@@ -267,27 +268,140 @@ body {
   color: var(--couleur-danger);
   font-weight: 600;
 }
-.application { grid-template-columns: 264px 1fr; }
-.barre-navigation__marque { flex-direction: row; align-items: center; gap: 0.7rem; padding: 0 0.25rem; }
-.barre-navigation__marque div { display: flex; flex-direction: column; }
-.barre-navigation__marque small { font-size: 0.7rem; color: var(--couleur-menu-texte); }
-.barre-navigation nav p { font-size: 0.75rem; color: var(--couleur-menu-texte); padding: 0 0.75rem; }
 
-.statistiques { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--espacement); margin-bottom: var(--espacement); }
-.statistiques p { margin: 0; font-size: 0.87rem; color: var(--couleur-texte-attenue); }
-.statistiques strong { font-size: 2rem; color: var(--couleur-primaire-fonce); }
+.application {
+  grid-template-columns: 264px 1fr;
+}
 
-progress { width: 100%; accent-color: var(--couleur-succes); }
+.barre-navigation__marque {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 0.25rem;
+}
 
-.tableau { background: var(--couleur-surface); border: 1px solid var(--couleur-bordure); border-radius: var(--rayon-bordure); overflow-x: auto; }
-.tableau table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.tableau th, .tableau td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--couleur-bordure); }
-.tableau th { color: var(--couleur-texte-attenue); }
-.tableau a { color: var(--couleur-primaire); }
+.barre-navigation__marque div {
+  display: flex;
+  flex-direction: column;
+}
 
-.raccourcis { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.raccourcis a { text-decoration: none; color: var(--couleur-primaire-fonce); font-weight: 600; }
+.barre-navigation__marque small {
+  font-size: 0.7rem;
+  color: var(--couleur-menu-texte);
+}
 
-.badge--statut-ouvert { background: var(--couleur-danger-pale); color: var(--couleur-danger); }
-.badge--statut-en_cours { background: var(--couleur-avertissement-pale); color: var(--couleur-avertissement); }
-.badge--statut-resolu { background: var(--couleur-succes-pale); color: var(--couleur-succes); }
+.barre-navigation nav p {
+  font-size: 0.75rem;
+  color: var(--couleur-menu-texte);
+  padding: 0 0.75rem;
+}
+
+.statistiques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--espacement);
+  margin-bottom: var(--espacement);
+}
+
+.statistiques p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--couleur-texte-attenue);
+}
+
+.statistiques strong {
+  font-size: 2rem;
+  color: var(--couleur-primaire-fonce);
+}
+
+progress {
+  width: 100%;
+  accent-color: var(--couleur-succes);
+}
+
+.tableau {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-bordure);
+  overflow-x: auto;
+}
+
+.tableau table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tableau th,
+.tableau td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.tableau th {
+  color: var(--couleur-texte-attenue);
+}
+
+.tableau a {
+  color: var(--couleur-primaire);
+}
+
+.raccourcis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.raccourcis a {
+  text-decoration: none;
+  color: var(--couleur-primaire-fonce);
+  font-weight: 600;
+}
+
+.badge--statut-ouvert {
+  background: var(--couleur-danger-pale);
+  color: var(--couleur-danger);
+}
+
+.badge--statut-en_cours {
+  background: var(--couleur-avertissement-pale);
+  color: var(--couleur-avertissement);
+}
+
+.badge--statut-resolu {
+  background: var(--couleur-succes-pale);
+  color: var(--couleur-succes);
+}
+
+.formulaire {
+  max-width: 640px;
+}
+
+.formulaire__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.formulaire__section h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--espacement);
+  align-items: start;
+}
+
+.cycle li {
+  padding: 0.3rem 0;
+  color: var(--couleur-texte-attenue);
+}
+
+.cycle li.actuel {
+  color: var(--couleur-primaire);
+  font-weight: 700;
+}
