@@ -52,7 +52,7 @@ export default function DetailIncident() {
         <dt>Statut</dt>
         <dd>{incident.statut}</dd>
         <dt>Poste</dt>
-        <dd>{poste ? `Poste ${poste.numero} (${poste.etat})` : '—'}</dd>
+        <dd>{poste ? `${poste.numero} (${poste.etat})` : '—'}</dd>
         <dt>Signalé le</dt>
         <dd>{new Date(incident.dateSignalement).toLocaleString('fr-CA')}</dd>
         <dt>Technicien assigné</dt>

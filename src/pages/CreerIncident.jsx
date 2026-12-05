@@ -64,7 +64,7 @@ export default function CreerIncident() {
             <option value="">— Sélectionner un poste —</option>
             {postes.map((poste) => (
               <option key={poste.id} value={poste.id}>
-                Poste {poste.numero} ({poste.etat})
+                {poste.numero} ({poste.etat})
               </option>
             ))}
           </select>

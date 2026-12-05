@@ -10,7 +10,7 @@ export default function ListePostes() {
   const [erreur, setErreur] = useState(null);
 
   useEffect(() => {
-    Promise.all([api.trouverLocal(localId), api.listerPostes(localId)])
+    Promise.all([localId ? api.trouverLocal(localId) : null, api.listerPostes(localId)])
       .then(([localCharge, postesCharges]) => {
         setLocal(localCharge);
         setPostes(postesCharges);
@@ -19,19 +19,17 @@ export default function ListePostes() {
   }, [localId]);
 
   if (erreur) return <MessageErreur message={erreur} />;
-  if (!postes || !local) return <Chargement />;
+  if (!postes) return <Chargement />;
 
   return (
     <section>
-      <Link to="/" className="lien-retour">
-        ← Retour aux locaux
-      </Link>
-      <h1>Postes — {local.nom}</h1>
-      {postes.length === 0 && <p className="etat-info">Aucun poste enregistré pour ce local.</p>}
+      <Link to="/locaux" className="lien-retour">← Retour aux locaux</Link>
+      <h1>{local ? `Postes — ${local.nom}` : 'Postes informatiques'}</h1>
+      {postes.length === 0 && <p className="etat-info">Aucun poste enregistré.</p>}
       <ul className="liste-cartes">
         {postes.map((poste) => (
           <li key={poste.id} className="carte">
-            <h2>Poste {poste.numero}</h2>
+            <h2>{poste.numero}</h2>
             <p className={`badge badge--${poste.etat === 'HORS_SERVICE' ? 'danger' : 'succes'}`}>
               {poste.etat}
             </p>
