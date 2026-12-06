@@ -5,25 +5,16 @@
  * les couleurs, adaptez aussi la mise en page dans les composants.
  */
 :root {
-  --couleur-primaire: #0f7678;
-  --couleur-primaire-fonce: #142b45;
-  --couleur-texte: #263445;
-  --couleur-texte-attenue: #5b6b80;
-  --couleur-fond: #f4f7fa;
+  --couleur-primaire: #2563eb;
+  --couleur-primaire-fonce: #1d4ed8;
+  --couleur-texte: #1e293b;
+  --couleur-texte-attenue: #64748b;
+  --couleur-fond: #f8fafc;
   --couleur-surface: #ffffff;
-  --couleur-bordure: #e3eaf0;
-
-  --couleur-menu: #142b45;
-  --couleur-menu-texte: #c5d3e3;
-  --couleur-actif: #eaf3f5;
-
-  --couleur-danger: #ad2c30;
-  --couleur-danger-pale: #fbe9e9;
-  --couleur-avertissement: #8a5708;
-  --couleur-avertissement-pale: #fcf1de;
-  --couleur-succes: #186348;
-  --couleur-succes-pale: #e4f4ee;
-
+  --couleur-bordure: #e2e8f0;
+  --couleur-danger: #dc2626;
+  --couleur-succes: #16a34a;
+  --couleur-avertissement: #d97706;
   --rayon-bordure: 10px;
   --espacement: 1rem;
   --police-base: 'Segoe UI', system-ui, sans-serif;
@@ -42,55 +33,46 @@ body {
 
 .application {
   min-height: 100vh;
-  display: grid;
-  grid-template-columns: 250px 1fr;
+  display: flex;
+  flex-direction: column;
 }
 
 .barre-navigation {
-  background-color: var(--couleur-menu);
-  padding: 1.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--couleur-surface);
+  border-bottom: 1px solid var(--couleur-bordure);
 }
 
 .barre-navigation__marque {
+  font-weight: 600;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 0.7rem;
-  color: var(--couleur-surface);
-  margin-bottom: 2rem;
-  padding: 0 0.25rem;
-}
-
-.barre-navigation__marque strong {
-  font-size: 1.4rem;
-  letter-spacing: 0.1em;
+  gap: 0.5rem;
 }
 
 .barre-navigation nav {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  gap: 1.25rem;
 }
 
 .barre-navigation nav a {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.65rem 0.75rem;
-  border-radius: var(--rayon-bordure);
-  color: var(--couleur-menu-texte);
   text-decoration: none;
+  color: var(--couleur-texte-attenue);
+  font-weight: 500;
 }
 
-.barre-navigation nav a.active {
-  background-color: var(--couleur-actif);
-  color: var(--couleur-menu);
-  font-weight: 600;
+.barre-navigation nav a.active,
+.barre-navigation nav a:hover {
+  color: var(--couleur-primaire);
 }
 
 .contenu-principal {
+  flex: 1;
+  max-width: 960px;
   width: 100%;
-  max-width: 1100px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
 }
@@ -146,21 +128,29 @@ body {
   color: var(--couleur-texte);
 }
 
-.badge--danger,
+.badge--succes {
+  background-color: #dcfce7;
+  color: var(--couleur-succes);
+}
+
+.badge--danger {
+  background-color: #fee2e2;
+  color: var(--couleur-danger);
+}
+
 .badge--priorite-haute {
-  background-color: var(--couleur-danger-pale);
+  background-color: #fee2e2;
   color: var(--couleur-danger);
 }
 
 .badge--priorite-moyenne {
-  background-color: var(--couleur-avertissement-pale);
+  background-color: #fef3c7;
   color: var(--couleur-avertissement);
 }
 
-.badge--succes,
 .badge--priorite-basse {
-  background-color: var(--couleur-succes-pale);
-  color: var(--couleur-succes);
+  background-color: #dbeafe;
+  color: var(--couleur-primaire-fonce);
 }
 
 .lien-retour {
@@ -187,7 +177,7 @@ body {
 .bouton--principal {
   background-color: var(--couleur-primaire);
   border-color: var(--couleur-primaire);
-  color: var(--couleur-surface);
+  color: #ffffff;
   text-decoration: none;
   font-weight: 600;
 }
@@ -214,7 +204,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  max-width: 640px;
+  max-width: 480px;
 }
 
 .formulaire label {
@@ -248,6 +238,13 @@ body {
   margin: 0;
 }
 
+.actions-statut {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .etat-info {
   color: var(--couleur-texte-attenue);
 }
@@ -255,138 +252,4 @@ body {
 .etat-erreur {
   color: var(--couleur-danger);
   font-weight: 600;
-}
-
-.barre-navigation__marque div {
-  display: flex;
-  flex-direction: column;
-}
-
-.barre-navigation__marque small {
-  font-size: 0.7rem;
-  color: var(--couleur-menu-texte);
-}
-
-.barre-navigation nav p {
-  font-size: 0.75rem;
-  color: var(--couleur-menu-texte);
-  padding: 0 0.75rem;
-}
-
-.statistiques {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: var(--espacement);
-  margin-bottom: var(--espacement);
-}
-
-.statistiques p {
-  margin: 0;
-  font-size: 0.87rem;
-  color: var(--couleur-texte-attenue);
-}
-
-.statistiques strong {
-  font-size: 2rem;
-  color: var(--couleur-primaire-fonce);
-}
-
-progress {
-  width: 100%;
-  accent-color: var(--couleur-succes);
-}
-
-.tableau {
-  background: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon-bordure);
-  overflow-x: auto;
-}
-
-.tableau table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.tableau th,
-.tableau td {
-  text-align: left;
-  padding: 0.75rem;
-  border-bottom: 1px solid var(--couleur-bordure);
-}
-
-.tableau th {
-  color: var(--couleur-texte-attenue);
-}
-
-.tableau a {
-  color: var(--couleur-primaire);
-}
-
-.raccourcis {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.raccourcis a {
-  text-decoration: none;
-  color: var(--couleur-primaire-fonce);
-  font-weight: 600;
-}
-
-.badge--statut-ouvert {
-  background: var(--couleur-danger-pale);
-  color: var(--couleur-danger);
-}
-
-.badge--statut-en_cours {
-  background: var(--couleur-avertissement-pale);
-  color: var(--couleur-avertissement);
-}
-
-.badge--statut-resolu {
-  background: var(--couleur-succes-pale);
-  color: var(--couleur-succes);
-}
-
-.formulaire__section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.formulaire__section h2 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.detail {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--espacement);
-  align-items: start;
-}
-
-.cycle li {
-  padding: 0.3rem 0;
-  color: var(--couleur-texte-attenue);
-}
-
-.cycle li.actuel {
-  color: var(--couleur-primaire);
-  font-weight: 700;
-}
-
-.barre-filtres input,
-.barre-filtres select {
-  padding: 0.5rem;
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon-bordure);
-  font-family: inherit;
-}
-
-html {
-  scrollbar-gutter: stable;
 }

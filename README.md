@@ -31,20 +31,23 @@ donc codée en dur dans le frontend.
 | `src/api` | Client HTTP centralisé (`fetch`) vers l'API REST |
 | `src/pages` | Les 5 pages de l'application |
 | `src/components` | Composants réutilisables (navigation, états de chargement/erreur) |
-| `src/constantes.js` | Textes affichés pour les statuts et les priorités |
-| `src/index.css` | Variables de thème (couleurs, rayons, police) et styles |
+| `src/index.css` | Variables de thème et styles globaux — personnalisez-les pour votre identité visuelle |
 
 ## Pages
 
 | Route | Page | Description |
 |---|---|---|
-| `/` | Tableau de bord | Statistiques, état du parc, activité récente, accès rapide aux locaux |
-| `/locaux` | Locaux | Cartes avec le nombre de postes et leur état |
-| `/locaux/:localId/postes` | Postes d'un local | Postes du local choisi |
-| `/postes` | Postes informatiques | Tous les postes, avec leur local |
-| `/incidents` | Incidents | Tableau avec recherche et filtres par statut et priorité |
-| `/incidents/nouveau` | Signaler un incident | Formulaire en 3 sections |
-| `/incidents/:id` | Détail d'un incident | Informations et passage au statut suivant |
+| `/` | Liste des locaux | Affiche tous les locaux |
+| `/locaux/:localId/postes` | Postes d'un local | Liste des postes d'un local sélectionné |
+| `/incidents` | Liste des incidents | Avec filtres par statut et priorité |
+| `/incidents/nouveau` | Signaler un incident | Formulaire de création |
+| `/incidents/:id` | Détail d'un incident | Détails + changement de statut |
+
+## Personnalisation attendue
+
+Ce code de base est volontairement simple et **sans bogue injecté** : votre équipe doit se l'approprier
+en retravaillant la mise en page, les composants, la navigation et l'identité visuelle (logo, nom,
+palette) — voir `ENONCE_PROJET.md` pour les exigences précises.
 
 ## État du build
 
