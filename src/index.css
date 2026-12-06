@@ -388,3 +388,20 @@ progress {
   margin: 0;
   font-size: 1.05rem;
 }
+
+.detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--espacement);
+  align-items: start;
+}
+
+.cycle li {
+  padding: 0.3rem 0;
+  color: var(--couleur-texte-attenue);
+}
+
+.cycle li.actuel {
+  color: var(--couleur-primaire);
+  font-weight: 700;
+}
