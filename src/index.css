@@ -405,3 +405,11 @@ progress {
   color: var(--couleur-primaire);
   font-weight: 700;
 }
+
+.barre-filtres input,
+.barre-filtres select {
+  padding: 0.5rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-bordure);
+  font-family: inherit;
+}
