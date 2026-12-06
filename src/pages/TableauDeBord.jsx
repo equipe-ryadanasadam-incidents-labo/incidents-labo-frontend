@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
-
-const PRIORITES = { BASSE: 'Basse', MOYENNE: 'Moyenne', HAUTE: 'Haute' };
-const STATUTS = { OUVERT: 'Ouvert', ASSIGNE: 'Assigné', EN_COURS: 'En cours', RESOLU: 'Résolu', FERME: 'Fermé' };
+import { PRIORITES, STATUTS } from '../constantes';
 
 export default function TableauDeBord() {
   const [locaux, setLocaux] = useState([]);

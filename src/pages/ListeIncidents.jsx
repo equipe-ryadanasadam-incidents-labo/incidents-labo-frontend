@@ -1,10 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
-
-const PRIORITES = { BASSE: 'Basse', MOYENNE: 'Moyenne', HAUTE: 'Haute' };
-const STATUTS = { OUVERT: 'Ouvert', ASSIGNE: 'Assigné', EN_COURS: 'En cours', RESOLU: 'Résolu', FERME: 'Fermé' };
+import { PRIORITES, STATUTS } from '../constantes';
 
 export default function ListeIncidents() {
   const [incidents, setIncidents] = useState(null);
@@ -59,9 +57,7 @@ export default function ListeIncidents() {
           <select value={filtreStatut} onChange={(e) => setFiltreStatut(e.target.value)}>
             <option value="TOUS">Tous</option>
             {Object.entries(STATUTS).map(([valeur, nom]) => (
-              <option key={valeur} value={valeur}>
-                {nom}
-              </option>
+              <option key={valeur} value={valeur}>{nom}</option>
             ))}
           </select>
         </label>
@@ -92,30 +88,28 @@ export default function ListeIncidents() {
                 const poste = postes.find((p) => p.id === incident.posteId);
                 const local = locaux.find((l) => l.id === poste?.localId);
                 return (
-                <tr key={incident.id}>
-                  <td>#{incident.id}</td>
+                  <tr key={incident.id}>
+                    <td>#{incident.id}</td>
                     <td>{incident.description}</td>
                     <td>{local?.nom ?? '—'}</td>
                     <td>{poste?.numero ?? '—'}</td>
-                  <td>
-                    <span className={`badge badge--priorite-${incident.priorite.toLowerCase()}`}>
+                    <td>
+                      <span className={`badge badge--priorite-${incident.priorite.toLowerCase()}`}>
                         {PRIORITES[incident.priorite]}
                       </span>
-                  </td>
-                  <td>
-                     <span className={`badge badge--statut-${incident.statut.toLowerCase()}`}>
+                    </td>
+                    <td>
+                      <span className={`badge badge--statut-${incident.statut.toLowerCase()}`}>
                         {STATUTS[incident.statut]}
                       </span>
-                  </td>
-                  <td>
-                    {new Date(incident.dateSignalement).toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' })}
-                  </td>
-                  <td>
-                    <Link to={`/incidents/${incident.id}`}>Consulter</Link>
-                  </td>
-                </tr>
-              )}
-              )}
+                    </td>
+                    <td>
+                      {new Date(incident.dateSignalement).toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' })}
+                    </td>
+                    <td><Link to={`/incidents/${incident.id}`}>Consulter</Link></td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

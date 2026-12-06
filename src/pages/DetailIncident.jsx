@@ -2,10 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
+import { PRIORITES, STATUTS } from '../constantes';
 
-const STATUTS = ['OUVERT', 'ASSIGNE', 'EN_COURS', 'RESOLU', 'FERME'];
-const NOMS_STATUTS = { OUVERT: 'Ouvert', ASSIGNE: 'Assigné', EN_COURS: 'En cours', RESOLU: 'Résolu', FERME: 'Fermé' };
-const NOMS_PRIORITES = { BASSE: 'Basse', MOYENNE: 'Moyenne', HAUTE: 'Haute' };
+const ORDRE = Object.keys(STATUTS);
 
 export default function DetailIncident() {
   const { id } = useParams();
@@ -45,7 +44,7 @@ export default function DetailIncident() {
 
   if (!incident) return erreur ? <MessageErreur message={erreur} /> : <Chargement />;
 
-  const suivant = STATUTS[STATUTS.indexOf(incident.statut) + 1];
+  const suivant = ORDRE[ORDRE.indexOf(incident.statut) + 1];
 
   return (
     <section>
@@ -62,13 +61,13 @@ export default function DetailIncident() {
             <dt>Statut</dt>
             <dd>
               <span className={`badge badge--statut-${incident.statut.toLowerCase()}`}>
-                {NOMS_STATUTS[incident.statut]}
+                {STATUTS[incident.statut]}
               </span>
             </dd>
             <dt>Priorité</dt>
             <dd>
               <span className={`badge badge--priorite-${incident.priorite.toLowerCase()}`}>
-                {NOMS_PRIORITES[incident.priorite]}
+                {PRIORITES[incident.priorite]}
               </span>
             </dd>
             <dt>Local</dt>
@@ -85,15 +84,15 @@ export default function DetailIncident() {
         <div className="carte">
           <h2>Cycle de l'incident</h2>
           <ol className="cycle">
-            {STATUTS.map((statut) => (
+            {ORDRE.map((statut) => (
               <li key={statut} className={statut === incident.statut ? 'actuel' : ''}>
-                {NOMS_STATUTS[statut]}
+                {STATUTS[statut]}
               </li>
             ))}
           </ol>
           {suivant ? (
             <button className="bouton bouton--principal" onClick={() => changerStatut(suivant)}>
-              Passer à « {NOMS_STATUTS[suivant]} »
+              Passer à « {STATUTS[suivant]} »
             </button>
           ) : (
             <p className="etat-info">Cet incident est fermé.</p>
