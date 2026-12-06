@@ -5,7 +5,6 @@ import ListePostes from './pages/ListePostes';
 import ListeIncidents from './pages/ListeIncidents';
 import CreerIncident from './pages/CreerIncident';
 import DetailIncident from './pages/DetailIncident';
-import TableauDeBord from './pages/TableauDeBord';
 
 export default function App() {
   return (
@@ -13,10 +12,8 @@ export default function App() {
       <BarreNavigation />
       <main className="contenu-principal">
         <Routes>
-          <Route path="/" element={<TableauDeBord />} />
-          <Route path="/locaux" element={<ListeLocaux />} />
+          <Route path="/" element={<ListeLocaux />} />
           <Route path="/locaux/:localId/postes" element={<ListePostes />} />
-          <Route path="/postes" element={<ListePostes />} />
           <Route path="/incidents" element={<ListeIncidents />} />
           <Route path="/incidents/nouveau" element={<CreerIncident />} />
           <Route path="/incidents/:id" element={<DetailIncident />} />
