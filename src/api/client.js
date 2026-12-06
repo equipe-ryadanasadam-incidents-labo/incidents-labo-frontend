@@ -5,7 +5,7 @@ async function traiterReponse(reponse) {
     let message = `Erreur ${reponse.status}`;
     try {
       const corps = await reponse.json();
-      message = corps.message || message;
+      message = corps.erreur || corps.message || message;
     } catch {
       // Le corps n'était pas du JSON, on garde le message par défaut.
     }
