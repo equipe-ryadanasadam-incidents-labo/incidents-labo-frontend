@@ -32,8 +32,8 @@ export default function TableauDeBord() {
     ['Postes informatiques', postes.length],
     ['Postes hors service', horsService],
     ['Incidents ouverts', compter('OUVERT')],
-    ['Incidents en cours', compter('EN_COURS')],
-    ['Incidents résolus', compter('RESOLU')],
+    ['Incidents en cours', compter('ASSIGNE') + compter('EN_COURS')],
+    ['Incidents résolus', compter('RESOLU') + compter('FERME')],
   ];
   const recents = [...incidents]
     .sort((a, b) => b.dateSignalement.localeCompare(a.dateSignalement))
