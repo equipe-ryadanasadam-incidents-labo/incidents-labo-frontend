@@ -12,6 +12,12 @@ export default function DetailIncident() {
   const [poste, setPoste] = useState(null);
   const [local, setLocal] = useState(null);
   const [erreur, setErreur] = useState(null);
+  const [historique, setHistorique] = useState([]);
+
+  const chargerHistorique = useCallback(
+    () => api.historiqueIncident(id).then(setHistorique),
+    [id],
+  );
 
   const charger = useCallback(() => {
     api
@@ -30,13 +36,15 @@ export default function DetailIncident() {
 
   useEffect(() => {
     charger();
-  }, [charger]);
+    chargerHistorique().catch(() => setHistorique([]));
+  }, [charger, chargerHistorique]);
 
   async function changerStatut(nouveauStatut) {
     setErreur(null);
     try {
       const miseAJour = await api.changerStatutIncident(id, nouveauStatut);
       setIncident(miseAJour);
+      await chargerHistorique();
     } catch (e) {
       setErreur(e.message);
     }
@@ -96,6 +104,27 @@ export default function DetailIncident() {
             </button>
           ) : (
             <p className="etat-info">Cet incident est fermé.</p>
+          )}
+        </div>
+        <div className="carte">
+          <h2>Historique des statuts</h2>
+          {historique.length === 0 ? (
+            <p className="etat-info">Aucun changement enregistré.</p>
+          ) : (
+            <ol className="historique">
+              {historique.map((changement) => (
+                <li key={`${changement.dateChangement}-${changement.nouveauStatut}`}>
+                  <time>
+                    {new Date(changement.dateChangement).toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' })}
+                  </time>
+                  <span>
+                    {changement.ancienStatut
+                      ? `${STATUTS[changement.ancienStatut]} → ${STATUTS[changement.nouveauStatut]}`
+                      : `Création (${STATUTS[changement.nouveauStatut]})`}
+                  </span>
+                </li>
+              ))}
+            </ol>
           )}
         </div>
       </div>
