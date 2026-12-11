@@ -11,3 +11,7 @@ Ce projet suit le format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/
 
 ### Corrigé
 - Lecture des messages d'erreur renvoyés par le backend (`corps.erreur`) dans `src/api/client.js`.
+
+## [1.0.1] - 2026-12-10
+
+"Corrigé : mise à jour des paquets Alpine (apk upgrade) dans le Dockerfile pour corriger CVE-2026-140044 détectée par Trivy"
