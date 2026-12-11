@@ -3,6 +3,11 @@
 Toutes les modifications notables de `incidents-labo-frontend` sont documentées ici.
 Ce projet suit le format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [SemVer](https://semver.org/).
 
+## [1.0.2] - 2026-12-11
+
+### Corrigé
+- Publication Docker multi-architecture (`linux/amd64` + `linux/arm64`) dans `.github/workflows/ci.yml` (QEMU + Buildx) et optimisation de l'étape de build (`--platform=$BUILDPLATFORM`) pour déploiement sur AKS ARM64.
+
 ## [1.0.0] - 2026-12-10
 
 ### Ajouté
