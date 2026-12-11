@@ -91,3 +91,29 @@ describe('client API', () => {
     await expect(api.listerLocaux()).rejects.toThrow('Erreur 500');
   });
 });
+
+
+describe('statistiques d\'un local', () => {
+  it('shouldCallStatisticsOfTheLocalWhenIdIsGiven', async () => {
+    // Arrange
+    simulerReponse(200, { localId: 1, nombreIncidents: 2 });
+
+    // Act
+    await api.statistiquesLocal(1);
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/locaux/1/statistiques');
+  });
+
+  it('shouldReturnStatisticsWhenServerResponds', async () => {
+    // Arrange
+    const statistiques = { localId: 1, nomLocal: 'S-021', nombreIncidents: 2 };
+    simulerReponse(200, statistiques);
+
+    // Act
+    const resultat = await api.statistiquesLocal(1);
+
+    // Assert
+    expect(resultat).toEqual(statistiques);
+  });
+});
