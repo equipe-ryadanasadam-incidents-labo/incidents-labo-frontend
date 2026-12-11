@@ -137,6 +137,12 @@ body {
   font-size: 1.1rem;
 }
 
+.carte .lien-statistiques {
+  margin-top: 0.75rem;
+  color: var(--couleur-primaire);
+  font-weight: 600;
+}
+
 .badge {
   display: inline-block;
   padding: 0.2rem 0.6rem;
