@@ -1,0 +1,93 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { api } from '../src/api/client';
+
+// Remplace fetch par une fausse fonction (comme un mock Mockito) qui retourne la réponse donnée.
+function simulerReponse(status, corps) {
+  globalThis.fetch = vi.fn().mockResolvedValue({
+    ok: status >= 200 && status < 300,
+    status,
+    json: () => Promise.resolve(corps),
+  });
+}
+
+// Adresse et options du premier appel à fetch.
+function adresseAppelee() {
+  return globalThis.fetch.mock.calls[0][0];
+}
+
+function optionsAppelees() {
+  return globalThis.fetch.mock.calls[0][1];
+}
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe('client API', () => {
+  it('shouldCallIncidentsWhenListingIncidents', async () => {
+    // Arrange
+    simulerReponse(200, []);
+
+    // Act
+    await api.listerIncidents();
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents');
+  });
+
+  it('shouldReturnDataWhenServerRespondsOk', async () => {
+    // Arrange
+    const locaux = [{ id: 1, nom: 'S-021' }];
+    simulerReponse(200, locaux);
+
+    // Act
+    const resultat = await api.listerLocaux();
+
+    // Assert
+    expect(resultat).toEqual(locaux);
+  });
+
+  it('shouldSendNewStatusWhenChangingStatus', async () => {
+    // Arrange
+    simulerReponse(200, { id: 1, statut: 'ASSIGNE' });
+
+    // Act
+    await api.changerStatutIncident(1, 'ASSIGNE');
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents/1/statut');
+    expect(optionsAppelees().method).toBe('PATCH');
+    expect(optionsAppelees().body).toBe('{"statut":"ASSIGNE"}');
+  });
+
+  it('shouldReturnNullWhenServerReturnsNoContent', async () => {
+    // Arrange
+    simulerReponse(204, null);
+
+    // Act
+    const resultat = await api.trouverLocal(1);
+
+    // Assert
+    expect(resultat).toBeNull();
+  });
+
+  it('shouldThrowServerMessageWhenServerReturnsError', async () => {
+    // Arrange
+    simulerReponse(404, { erreur: "Local introuvable avec l'id 999" });
+
+    // Act + Assert
+    await expect(api.trouverLocal(999)).rejects.toThrow("Local introuvable avec l'id 999");
+  });
+
+  it('shouldThrowDefaultMessageWhenErrorBodyIsNotJson', async () => {
+    // Arrange
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 500,
+      json: () => Promise.reject(new Error('pas du JSON')),
+    });
+
+    // Act + Assert
+    await expect(api.listerLocaux()).rejects.toThrow('Erreur 500');
+  });
+});
