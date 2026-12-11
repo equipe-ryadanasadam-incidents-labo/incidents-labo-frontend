@@ -43,4 +43,5 @@ export const api = {
     appel(`/incidents/${id}/statut`, { method: 'PATCH', body: JSON.stringify({ statut }) }),
   assignerTechnicien: (id, technicien) =>
     appel(`/incidents/${id}/assigner`, { method: 'PATCH', body: JSON.stringify({ technicien }) }),
+  historiqueIncident: (id) => appel(`/incidents/${id}/historique`),
 };
