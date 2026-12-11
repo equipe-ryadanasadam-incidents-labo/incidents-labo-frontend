@@ -36,7 +36,16 @@ export const api = {
   trouverPoste: (id) => appel(`/postes/${id}`),
 
   // Incidents
-  listerIncidents: () => appel('/incidents'),
+  listerIncidents: (filtres = {}) => {
+    const parametres = new URLSearchParams();
+    Object.entries(filtres).forEach(([nom, valeur]) => {
+      if (valeur) {
+        parametres.append(nom, valeur);
+      }
+    });
+    const requete = parametres.toString();
+    return appel(requete ? `/incidents?${requete}` : '/incidents');
+  },
   trouverIncident: (id) => appel(`/incidents/${id}`),
   creerIncident: (donnees) =>
     appel('/incidents', { method: 'POST', body: JSON.stringify(donnees) }),

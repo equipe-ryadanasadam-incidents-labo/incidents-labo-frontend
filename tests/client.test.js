@@ -115,5 +115,40 @@ describe('statistiques d\'un local', () => {
 
     // Assert
     expect(resultat).toEqual(statistiques);
+describe('filtrage des incidents', () => {
+  it('shouldSendOnlyFilledFiltersWhenSomeFiltersAreEmpty', async () => {
+    // Arrange
+    simulerReponse(200, []);
+    const filtres = { priorite: 'HAUTE', statut: '', localId: '2' };
+
+    // Act
+    await api.listerIncidents(filtres);
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents?priorite=HAUTE&localId=2');
+  });
+
+  it('shouldCallIncidentsWithoutParametersWhenAllFiltersAreEmpty', async () => {
+    // Arrange
+    simulerReponse(200, []);
+    const filtres = { priorite: '', statut: '', texteRecherche: '' };
+
+    // Act
+    await api.listerIncidents(filtres);
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents');
+  });
+
+  it('shouldEncodeSearchTextWhenItContainsAccentsAndSpaces', async () => {
+    // Arrange
+    simulerReponse(200, []);
+    const filtres = { texteRecherche: 'écran noir' };
+
+    // Act
+    await api.listerIncidents(filtres);
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents?texteRecherche=%C3%A9cran+noir');
   });
 });
