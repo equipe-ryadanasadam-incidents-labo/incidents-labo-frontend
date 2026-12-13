@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Download } from 'lucide-react';
 import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
 import { PRIORITES, STATUTS } from '../constantes';
@@ -20,6 +21,7 @@ export default function ListeIncidents() {
   const [postes, setPostes] = useState([]);
   const [erreur, setErreur] = useState(null);
   const [filtres, setFiltres] = useState(FILTRES_VIDES);
+  const [exportEnCours, setExportEnCours] = useState(false);
 
   // Les postes et les locaux ne dépendent pas des filtres : on les charge une seule fois.
   useEffect(() => {
@@ -45,15 +47,47 @@ export default function ListeIncidents() {
     setFiltres({ ...filtres, [nom]: valeur });
   }
 
+  async function exporterCsv() {
+    setErreur(null);
+    setExportEnCours(true);
+    try {
+      const contenuCsv = await api.exporterIncidentsCsv(filtres);
+      const blob = new Blob([contenuCsv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const lien = document.createElement('a');
+      lien.href = url;
+      lien.download = 'incidents.csv';
+      document.body.appendChild(lien);
+      lien.click();
+      lien.remove();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setErreur(e.message);
+    } finally {
+      setExportEnCours(false);
+    }
+  }
+
   if (!incidents && !erreur) return <Chargement />;
 
   return (
     <section>
       <div className="entete-page">
         <h1>Incidents</h1>
-        <Link className="bouton bouton--principal" to="/incidents/nouveau">
-          + Signaler un incident
-        </Link>
+        <div className="entete-page__actions">
+          <button
+            type="button"
+            className="bouton"
+            onClick={() => void exporterCsv()}
+            disabled={exportEnCours}
+          >
+            <Download size={16} />
+            {exportEnCours ? 'Export…' : 'Exporter CSV'}
+          </button>
+          <Link className="bouton bouton--principal" to="/incidents/nouveau">
+            + Signaler un incident
+          </Link>
+        </div>
       </div>
 
       <div className="barre-filtres">

@@ -127,7 +127,22 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
   margin-bottom: 1rem;
+}
+
+.entete-page__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.entete-page__actions .bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .sous-titre {
