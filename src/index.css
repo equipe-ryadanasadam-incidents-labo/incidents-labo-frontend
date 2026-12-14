@@ -248,6 +248,11 @@ body {
   font-size: 1.1rem;
 }
 
+.carte .lien-statistiques {
+  margin-top: 0.75rem;
+  color: var(--couleur-primaire);
+  font-weight: 600;
+}
 /* ---------- Tableau de bord ---------- */
 
 .statistiques {

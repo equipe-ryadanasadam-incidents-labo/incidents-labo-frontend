@@ -42,6 +42,9 @@ export default function ListeLocaux() {
                   <span className="badge badge--priorite-basse">Tous fonctionnels</span>
                 )}
               </Link>
+              <Link className="lien-statistiques" to={`/locaux/${local.id}/statistiques`}>
+                Voir les statistiques
+              </Link>
             </li>
           );
         })}
