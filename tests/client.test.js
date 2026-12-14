@@ -92,29 +92,6 @@ describe('client API', () => {
   });
 });
 
-
-describe('statistiques d\'un local', () => {
-  it('shouldCallStatisticsOfTheLocalWhenIdIsGiven', async () => {
-    // Arrange
-    simulerReponse(200, { localId: 1, nombreIncidents: 2 });
-
-    // Act
-    await api.statistiquesLocal(1);
-
-    // Assert
-    expect(adresseAppelee()).toBe('/api/locaux/1/statistiques');
-  });
-
-  it('shouldReturnStatisticsWhenServerResponds', async () => {
-    // Arrange
-    const statistiques = { localId: 1, nomLocal: 'S-021', nombreIncidents: 2 };
-    simulerReponse(200, statistiques);
-
-    // Act
-    const resultat = await api.statistiquesLocal(1);
-
-    // Assert
-    expect(resultat).toEqual(statistiques);
 describe('filtrage des incidents', () => {
   it('shouldSendOnlyFilledFiltersWhenSomeFiltersAreEmpty', async () => {
     // Arrange
@@ -150,5 +127,30 @@ describe('filtrage des incidents', () => {
 
     // Assert
     expect(adresseAppelee()).toBe('/api/incidents?texteRecherche=%C3%A9cran+noir');
+  });
+});
+
+describe('statistiques d\'un local', () => {
+  it('shouldCallStatisticsOfTheLocalWhenIdIsGiven', async () => {
+    // Arrange
+    simulerReponse(200, { localId: 1, nombreIncidents: 2 });
+
+    // Act
+    await api.statistiquesLocal(1);
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/locaux/1/statistiques');
+  });
+
+  it('shouldReturnStatisticsWhenServerResponds', async () => {
+    // Arrange
+    const statistiques = { localId: 1, nomLocal: 'S-021', nombreIncidents: 2 };
+    simulerReponse(200, statistiques);
+
+    // Act
+    const resultat = await api.statistiquesLocal(1);
+
+    // Assert
+    expect(resultat).toEqual(statistiques);
   });
 });
