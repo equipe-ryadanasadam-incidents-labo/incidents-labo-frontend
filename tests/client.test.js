@@ -91,3 +91,111 @@ describe('client API', () => {
     await expect(api.listerLocaux()).rejects.toThrow('Erreur 500');
   });
 });
+
+describe('filtrage des incidents', () => {
+  it('shouldSendOnlyFilledFiltersWhenSomeFiltersAreEmpty', async () => {
+    // Arrange
+    simulerReponse(200, []);
+    const filtres = { priorite: 'HAUTE', statut: '', localId: '2' };
+
+    // Act
+    await api.listerIncidents(filtres);
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents?priorite=HAUTE&localId=2');
+  });
+
+  it('shouldCallIncidentsWithoutParametersWhenAllFiltersAreEmpty', async () => {
+    // Arrange
+    simulerReponse(200, []);
+    const filtres = { priorite: '', statut: '', texteRecherche: '' };
+
+    // Act
+    await api.listerIncidents(filtres);
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents');
+  });
+
+  it('shouldEncodeSearchTextWhenItContainsAccentsAndSpaces', async () => {
+    // Arrange
+    simulerReponse(200, []);
+    const filtres = { texteRecherche: 'écran noir' };
+
+    // Act
+    await api.listerIncidents(filtres);
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents?texteRecherche=%C3%A9cran+noir');
+  });
+});
+
+describe('export CSV des incidents', () => {
+  it('shouldCallExportEndpointWithoutParametersWhenFiltersAreEmpty', async () => {
+    // Arrange
+    const csv = 'id,description\n1,Test\n';
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: () => Promise.resolve(csv),
+    });
+
+    // Act
+    const resultat = await api.exporterIncidentsCsv();
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents/export');
+    expect(resultat).toBe(csv);
+  });
+
+  it('shouldSendActiveFiltersWhenExportingCsv', async () => {
+    // Arrange
+    const csv = 'id,description\n';
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: () => Promise.resolve(csv),
+    });
+
+    // Act
+    await api.exporterIncidentsCsv({ statut: 'OUVERT', priorite: 'HAUTE', localId: '' });
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents/export?statut=OUVERT&priorite=HAUTE');
+  });
+
+  it('shouldThrowServerMessageWhenCsvExportFails', async () => {
+    // Arrange
+    simulerReponse(400, { erreur: 'La date de début doit précéder la date de fin' });
+
+    // Act + Assert
+    await expect(api.exporterIncidentsCsv()).rejects.toThrow(
+      'La date de début doit précéder la date de fin'
+    );
+  });
+});
+
+describe('statistiques d\'un local', () => {
+  it('shouldCallStatisticsOfTheLocalWhenIdIsGiven', async () => {
+    // Arrange
+    simulerReponse(200, { localId: 1, nombreIncidents: 2 });
+
+    // Act
+    await api.statistiquesLocal(1);
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/locaux/1/statistiques');
+  });
+
+  it('shouldReturnStatisticsWhenServerResponds', async () => {
+    // Arrange
+    const statistiques = { localId: 1, nomLocal: 'S-021', nombreIncidents: 2 };
+    simulerReponse(200, statistiques);
+
+    // Act
+    const resultat = await api.statistiquesLocal(1);
+
+    // Assert
+    expect(resultat).toEqual(statistiques);
+  });
+});

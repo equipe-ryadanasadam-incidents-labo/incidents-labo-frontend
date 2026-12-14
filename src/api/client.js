@@ -1,6 +1,6 @@
 const BASE_URL = '/api';
 
-async function traiterReponse(reponse) {
+async function verifierStatut(reponse) {
   if (!reponse.ok) {
     let message = `Erreur ${reponse.status}`;
     try {
@@ -11,10 +11,25 @@ async function traiterReponse(reponse) {
     }
     throw new Error(message);
   }
+}
+
+async function traiterReponse(reponse) {
+  await verifierStatut(reponse);
   if (reponse.status === 204) {
     return null;
   }
   return reponse.json();
+}
+
+function construireCheminIncidents(cheminBase, filtres = {}) {
+  const parametres = new URLSearchParams();
+  Object.entries(filtres).forEach(([nom, valeur]) => {
+    if (valeur) {
+      parametres.append(nom, valeur);
+    }
+  });
+  const requete = parametres.toString();
+  return requete ? `${cheminBase}?${requete}` : cheminBase;
 }
 
 async function appel(chemin, options = {}) {
@@ -29,13 +44,20 @@ export const api = {
   // Locaux
   listerLocaux: () => appel('/locaux'),
   trouverLocal: (id) => appel(`/locaux/${id}`),
+  statistiquesLocal: (id) => appel(`/locaux/${id}/statistiques`),
 
   // Postes
   listerPostes: (localId) => appel(localId ? `/postes?localId=${localId}` : '/postes'),
   trouverPoste: (id) => appel(`/postes/${id}`),
 
   // Incidents
-  listerIncidents: () => appel('/incidents'),
+  listerIncidents: (filtres = {}) => appel(construireCheminIncidents('/incidents', filtres)),
+  exporterIncidentsCsv: async (filtres = {}) => {
+    const chemin = construireCheminIncidents('/incidents/export', filtres);
+    const reponse = await fetch(`${BASE_URL}${chemin}`);
+    await verifierStatut(reponse);
+    return reponse.text();
+  },
   trouverIncident: (id) => appel(`/incidents/${id}`),
   creerIncident: (donnees) =>
     appel('/incidents', { method: 'POST', body: JSON.stringify(donnees) }),
