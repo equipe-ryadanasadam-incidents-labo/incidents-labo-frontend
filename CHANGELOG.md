@@ -3,6 +3,17 @@
 Toutes les modifications notables de `incidents-labo-frontend` sont documentées ici.
 Ce projet suit le format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [SemVer](https://semver.org/).
 
+## [Non publié]
+
+### Ajouté
+- **Filtrage des incidents** : la liste des incidents envoie ses filtres à l'API (recherche texte, local, statut, priorité, date de début et de fin), avec un bouton « Réinitialiser les filtres ».
+- **Statistiques d'un local** : nouvelle page `/locaux/:localId/statistiques`, accessible par le lien « Voir les statistiques » de chaque local.
+- **Tests du frontend** : Vitest et couverture de tests sur `src/api/client.js` ; le CI lance les tests avant SonarCloud.
+
+### Modifié
+- La liste des incidents ne filtre plus dans le navigateur : c'est l'API qui filtre.
+- `src/index.css` réorganisé par section de l'interface.
+
 ## [1.0.2] - 2026-12-11
 
 ### Corrigé
