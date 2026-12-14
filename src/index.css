@@ -127,70 +127,24 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
   margin-bottom: 1rem;
 }
 
-.liste-cartes {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: var(--espacement);
+.entete-page__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
-.carte {
-  background-color: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon-bordure);
-  padding: 1rem;
-  transition: box-shadow 0.15s ease;
+.entete-page__actions .bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-.carte:hover {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-}
-
-.carte a {
-  text-decoration: none;
-  color: inherit;
-  display: block;
-}
-
-.carte h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1.1rem;
-}
-
-.carte .lien-statistiques {
-  margin-top: 0.75rem;
-  color: var(--couleur-primaire);
-  font-weight: 600;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  background-color: var(--couleur-bordure);
-  color: var(--couleur-texte);
-}
-
-.badge--danger,
-.badge--priorite-haute {
-  background-color: var(--couleur-danger-pale);
-  color: var(--couleur-danger);
-}
-
-.badge--priorite-moyenne {
-  background-color: var(--couleur-avertissement-pale);
-  color: var(--couleur-avertissement);
-}
-
-.badge--succes,
-.badge--priorite-basse {
-  background-color: var(--couleur-succes-pale);
-  color: var(--couleur-succes);
 .sous-titre {
   color: var(--couleur-texte-attenue);
 }
@@ -294,6 +248,11 @@ body {
   font-size: 1.1rem;
 }
 
+.carte .lien-statistiques {
+  margin-top: 0.75rem;
+  color: var(--couleur-primaire);
+  font-weight: 600;
+}
 /* ---------- Tableau de bord ---------- */
 
 .statistiques {

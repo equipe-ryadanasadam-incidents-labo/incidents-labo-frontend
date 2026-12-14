@@ -130,6 +130,51 @@ describe('filtrage des incidents', () => {
   });
 });
 
+describe('export CSV des incidents', () => {
+  it('shouldCallExportEndpointWithoutParametersWhenFiltersAreEmpty', async () => {
+    // Arrange
+    const csv = 'id,description\n1,Test\n';
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: () => Promise.resolve(csv),
+    });
+
+    // Act
+    const resultat = await api.exporterIncidentsCsv();
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents/export');
+    expect(resultat).toBe(csv);
+  });
+
+  it('shouldSendActiveFiltersWhenExportingCsv', async () => {
+    // Arrange
+    const csv = 'id,description\n';
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: () => Promise.resolve(csv),
+    });
+
+    // Act
+    await api.exporterIncidentsCsv({ statut: 'OUVERT', priorite: 'HAUTE', localId: '' });
+
+    // Assert
+    expect(adresseAppelee()).toBe('/api/incidents/export?statut=OUVERT&priorite=HAUTE');
+  });
+
+  it('shouldThrowServerMessageWhenCsvExportFails', async () => {
+    // Arrange
+    simulerReponse(400, { erreur: 'La date de début doit précéder la date de fin' });
+
+    // Act + Assert
+    await expect(api.exporterIncidentsCsv()).rejects.toThrow(
+      'La date de début doit précéder la date de fin'
+    );
+  });
+});
+
 describe('statistiques d\'un local', () => {
   it('shouldCallStatisticsOfTheLocalWhenIdIsGiven', async () => {
     // Arrange
