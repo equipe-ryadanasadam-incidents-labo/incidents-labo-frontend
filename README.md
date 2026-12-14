@@ -62,5 +62,4 @@ donc codée en dur dans le frontend.
 
 ## État du build
 
-<!-- Remplacez OWNER/REPO par l'organisation et le dépôt réels de votre équipe -->
-![Frontend CI](https://github.com/OWNER/REPO/actions/workflows/frontend-ci.yml/badge.svg)
+![Build](https://github.com/equipe-ryadanasadam-incidents-labo/incidents-labo-frontend/actions/workflows/ci.yml/badge.svg)
